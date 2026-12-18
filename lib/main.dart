@@ -457,6 +457,109 @@ class CustomsRepository {
     final fullTotal = full04 + fullSt + fullVat + fullPt + fullVf + fullTef + fullExc + fullLump;
 
     switch (procedure.mode) {
+      case 'inv_inputs_519':
+        // Investment Law Production Inputs (4000 519): 50% duty exemption on 04, while ST (5%), VAT (1% ELS / 5%), PT (3%), VF (1%), TEF still apply!
+        final i519DutyPct = dutyRatePct * 0.5 * (agreement.code == 'ELS' ? 0.5 : 1.0);
+        final i519_04 = (statVal * (i519DutyPct / 100.0)).roundToDouble();
+        final i519TaxBase = (statVal * (baseTaxCoeff + dutyTaxCoeff * (i519DutyPct / 100.0))).roundToDouble();
+        final i519VatPct = agreement.code == 'ELS' ? vatElsOverridePct : 5.0;
+        final i519St = (i519TaxBase * (stRatePct / 100.0)).roundToDouble();
+        final i519Vat = (i519TaxBase * (i519VatPct / 100.0)).roundToDouble();
+        final i519Pt = (i519TaxBase * (ptRatePct / 100.0)).roundToDouble();
+        final i519Vf = (statVal * (vfRatePct / 100.0)).roundToDouble();
+        final i519Tef = (i519Vf * tefMult).roundToDouble();
+        final i519Total = i519_04 + i519St + i519Vat + i519Pt + i519Vf + i519Tef + fullExc + fullLump;
+        return CalcResult(
+          cifUsd: cifUsd,
+          statVal: statVal,
+          taxBase: i519TaxBase,
+          dutyRateNominal: dutyRatePct,
+          dutyRateEffective: i519DutyPct,
+          duty04: i519_04,
+          stRate: stRatePct,
+          st: i519St,
+          vatRate: i519VatPct,
+          vat: i519Vat,
+          ptRate: ptRatePct,
+          pt: i519Pt,
+          vfRate: vfRatePct,
+          vf: i519Vf,
+          tefMult: tefMult,
+          tef: i519Tef,
+          excRate: excRatePct,
+          exc: fullExc,
+          lumpPerUnit: lumpPerUnitYer,
+          lumpTotal: fullLump,
+          payableTotal: i519Total,
+          guaranteeAmount: 0,
+          modeNote: 'الوضع 4000 519 (مدخلات إنتاج استثمارية): إعفاء 50% من الرسم الجمركي 04، مع استيفاء ST وVAT وPT تحت الحساب + VF وTEF.',
+        );
+
+      case 'inv_fixed_518':
+        // Investment Law Fixed Assets (4000 518): 0% duty (04=0), 0% PT (Decree 273/2021), ST 5% + VAT + VF 1% + TEF
+        final i518TaxBase = (statVal * baseTaxCoeff).roundToDouble();
+        final i518VatPct = agreement.code == 'ELS' ? vatElsOverridePct : 5.0;
+        final i518St = (i518TaxBase * (stRatePct / 100.0)).roundToDouble();
+        final i518Vat = (i518TaxBase * (i518VatPct / 100.0)).roundToDouble();
+        final i518Vf = (statVal * (vfRatePct / 100.0)).roundToDouble();
+        final i518Tef = (i518Vf * tefMult).roundToDouble();
+        final i518Total = i518St + i518Vat + i518Vf + i518Tef;
+        return CalcResult(
+          cifUsd: cifUsd,
+          statVal: statVal,
+          taxBase: i518TaxBase,
+          dutyRateNominal: dutyRatePct,
+          dutyRateEffective: 0,
+          duty04: 0,
+          stRate: stRatePct,
+          st: i518St,
+          vatRate: i518VatPct,
+          vat: i518Vat,
+          ptRate: 0,
+          pt: 0,
+          vfRate: vfRatePct,
+          vf: i518Vf,
+          tefMult: tefMult,
+          tef: i518Tef,
+          excRate: 0,
+          exc: 0,
+          lumpPerUnit: 0,
+          lumpTotal: 0,
+          payableTotal: i518Total,
+          guaranteeAmount: 0,
+          modeNote: 'الوضع 4000 518 (موجودات ثابتة وآلات استثمارية): 0% جمرك + 0% أرباح (قرار 273/2021) + استيفاء ST وVAT وVF وTEF.',
+        );
+
+      case 'inv_law3_2025':
+        // Investment Law No.3 of 2025 full duty/tax exemption + service fees (VF 1% + TEF)
+        final l3Vf = (statVal * (vfRatePct / 100.0)).roundToDouble();
+        final l3Tef = l3Vf;
+        return CalcResult(
+          cifUsd: cifUsd,
+          statVal: statVal,
+          taxBase: 0,
+          dutyRateNominal: dutyRatePct,
+          dutyRateEffective: 0,
+          duty04: 0,
+          stRate: 0,
+          st: 0,
+          vatRate: 0,
+          vat: 0,
+          ptRate: 0,
+          pt: 0,
+          vfRate: vfRatePct,
+          vf: l3Vf,
+          tefMult: 1,
+          tef: l3Tef,
+          excRate: 0,
+          exc: 0,
+          lumpPerUnit: 0,
+          lumpTotal: 0,
+          payableTotal: l3Vf + l3Tef,
+          guaranteeAmount: 0,
+          modeNote: 'قانون الاستثمار رقم 3 لعام 2025: إعفاء 100% من الجمارك والضرائب، مع استيفاء رسوم الخدمات/القيمة (VF 1% + TEF) ما لم يُعفَ بالقرار.',
+        );
+
       case 'exempt_all':
       case 'export_zero':
         return CalcResult(
@@ -775,7 +878,7 @@ class _MainShellState extends State<MainShell> {
               children: [
                 CircularProgressIndicator(),
                 SizedBox(height: 16),
-                Text('جاري تحميل قاعدة البيانات الكاملة (7,376 بنداً + الشركات والباركود)...'),
+                Text('جاري تحميل قاعدة البيانات الكاملة (12,014 منتجاً وبنداً + الشركات والباركود)...'),
               ],
             ),
           ),
