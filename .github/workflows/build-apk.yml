@@ -2,14 +2,14 @@ name: Build Yemen Customs Sanaa APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,18 +24,18 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.24.5'
           channel: 'stable'
           cache: true
 
-      - name: Generate Android project scaffolding
+      - name: Generate Android scaffolding cleanly
         run: |
           cp pubspec.yaml /tmp/pubspec.yaml.bak
           cp lib/main.dart /tmp/main.dart.bak
-          flutter create --platforms=android --org com.dhamar.customs --project-name yemen_customs_sanaa .
+          flutter create --platforms=android --org ye.sanaa.customs --project-name yemen_customs_sanaa .
           cp /tmp/pubspec.yaml.bak pubspec.yaml
           cp /tmp/main.dart.bak lib/main.dart
-          rm -f test/widget_test.dart
-          sed -i 's/android:label="[^"]*"/android:label="حاسبة جمارك صنعاء"/g' android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="[^"]*"/android:label="جمارك صنعاء 2026"/g' android/app/src/main/AndroidManifest.xml || true
 
       - name: Install dependencies
         run: flutter pub get
@@ -49,13 +49,18 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: yemen-customs-sanaa-apk
+          name: yemen-customs-sanaa-v2-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: "حاسبة جمارك صنعاء v1.0.${{ github.run_number }}"
-          body: "نسخة أندرويد جاهزة للتثبيت (APK) — تشمل قاعدة بيانات 7,367 بند جمركي HS2022 وحاسبة آسيكودا صنعاء/ذمار المطابقة للبيانات الفعلية."
+          tag_name: v2.0.${{ github.run_number }}
+          name: "تطبيق الجمارك اليمنية (صنعاء / ذمار 2026) v2.0.${{ github.run_number }}"
+          body: |
+            إصدار متكامل يعمل بالكامل بدون إنترنت:
+            - جميع بنود التعريفة الجمركية HS2022 (7,376 بنداً) بالعربية والإنجليزية بنسبة 100%
+            - قاعدة المنتجات التجارية وأسماء الشركات والباركودات (EAN-13) مع محلل بادئات GS1
+            - 17 وضعاً جمركياً (الاستهلاك، الاستثمار، المدخلات الصناعية، الإيداع، الإدخال المؤقت، الترانزيت، الإصلاح، التصدير)
+            - جميع معدلات الاحتساب (04، ST، VAT، PT، VF، TEF، رسم الاستهلاك، الضريبة المقطوعة، الرسوم العامة على البيان)
           files: build/app/outputs/flutter-apk/app-release.apk

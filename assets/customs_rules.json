@@ -1,236 +1,458 @@
 {
   "defaults": {
-    "customs_usd_rate": 250.5,
-    "tax_base_multiplier": 2.139,
-    "duty_in_tax_base_factor": 1.5,
-    "st_rate": 5.0,
-    "vat_els_rate": 1.0,
-    "vat_no_els_rate": 5.0,
-    "pt_rate": 3.0,
-    "vf_rate": 1.0
+    "customs_dollar": 250.5,
+    "base_tax_coeff": 2.139,
+    "duty_tax_coeff": 1.5,
+    "default_st": 5.0,
+    "default_vat_els": 1.0,
+    "default_vat_no_els": 5.0,
+    "default_pt": 3.0,
+    "default_vf": 1.0,
+    "default_exc": 0.0,
+    "default_lump_per_unit": 0.0
   },
   "offices": [
     {
       "code": "1201",
-      "name": "مكتب جمارك ورقابة ذمار"
-    },
-    {
-      "code": "0406",
-      "name": "جمرك المنطقة الحرة"
-    },
-    {
-      "code": "1101",
-      "name": "مكتب جمارك أمانة العاصمة (صنعاء)"
+      "name": "مكتب جمارك ورقابة ذمار",
+      "en": "Dhamar Customs & Control Office"
     },
     {
       "code": "0101",
-      "name": "جمرك ميناء الحديدة"
+      "name": "جمرك أمانة العاصمة صنعاء",
+      "en": "Sana'a Capital Customs"
+    },
+    {
+      "code": "0102",
+      "name": "جمرك مطار صنعاء الدولي",
+      "en": "Sana'a International Airport Customs"
     },
     {
       "code": "0201",
-      "name": "مكتب جمارك تعز"
+      "name": "جمرك ميناء الحديدة",
+      "en": "Al-Hudaydah Port Customs"
+    },
+    {
+      "code": "0202",
+      "name": "جمرك ميناء الصليف",
+      "en": "Al-Salif Port Customs"
+    },
+    {
+      "code": "0203",
+      "name": "جمرك ميناء رأس عيسى",
+      "en": "Ras Isa Port Customs"
     },
     {
       "code": "0301",
-      "name": "مكتب جمارك إب"
+      "name": "جمرك ورقابة الراهدة (تعز)",
+      "en": "Al-Rahidah Control Customs (Taiz)"
+    },
+    {
+      "code": "0401",
+      "name": "جمرك ورقابة عفار (البيضاء)",
+      "en": "Afar Control Customs (Al-Bayda)"
     },
     {
       "code": "0501",
-      "name": "جمرك حرض"
+      "name": "جمرك ورقابة سقم (البيضاء)",
+      "en": "Saqam Control Customs"
     },
     {
       "code": "0601",
-      "name": "مكتب جمارك صعدة"
+      "name": "جمرك حرض البري",
+      "en": "Haradh Land Customs"
     },
     {
       "code": "0701",
-      "name": "مكتب جمارك عمران"
+      "name": "جمرك علب البري (صعدة)",
+      "en": "Alab Land Customs (Saada)"
+    },
+    {
+      "code": "0801",
+      "name": "جمرك ورقابة عمران",
+      "en": "Amran Control Customs"
+    },
+    {
+      "code": "0901",
+      "name": "جمرك ورقابة إب",
+      "en": "Ibb Control Customs"
     }
   ],
   "declaration_types": [
     {
       "code": "IM 4",
-      "name": "استيراد نهائي (وضع في الاستهلاك المحلي)"
-    },
-    {
-      "code": "IM 7",
-      "name": "إدخال إلى المستودعات أو المناطق الحرة"
+      "name": "استيراد للاستهلاك المحلي (IM 4)",
+      "en": "Import for Home Use"
     },
     {
       "code": "IM 5",
-      "name": "إدخال مؤقت"
+      "name": "إدخال مؤقت (IM 5)",
+      "en": "Temporary Import"
+    },
+    {
+      "code": "IM 6",
+      "name": "إعادة استيراد (IM 6)",
+      "en": "Re-importation"
+    },
+    {
+      "code": "IM 7",
+      "name": "إيداع في مستودع جمركي (IM 7)",
+      "en": "Customs Warehousing"
+    },
+    {
+      "code": "IM 8",
+      "name": "عبور / ترانزيت (IM 8)",
+      "en": "Transit"
     },
     {
       "code": "EX 1",
-      "name": "تصدير نهائي"
+      "name": "تصدير نهائي (EX 1)",
+      "en": "Permanent Export"
+    },
+    {
+      "code": "EX 2",
+      "name": "تصدير مؤقت (EX 2)",
+      "en": "Temporary Export"
     },
     {
       "code": "EX 3",
-      "name": "إعادة تصدير"
+      "name": "إعادة تصدير (EX 3)",
+      "en": "Re-exportation"
     }
   ],
   "procedures": [
     {
       "code": "4000 000",
       "name": "استهلاك محلي مباشر (عادي)",
-      "exempt_all": false,
-      "force_no_els": false
+      "en": "Direct Home Use (Standard)",
+      "mode": "standard",
+      "desc": "الوضع القياسي للاستيراد: تُحتسب جميع الرسوم (04, ST, VAT, PT, VF, TEF). يقبل تخفيض اتفاقية ELS بنسبة 50% على الرسم الجمركي وVAT 1%."
     },
     {
       "code": "4000 519",
-      "name": "استهلاك محلي – إعفاء قانون الاستثمار",
-      "exempt_all": true,
-      "force_no_els": false
+      "name": "إعفاء قانون الاستثمار (قرار استثماري)",
+      "en": "Investment Law Exemption",
+      "mode": "exempt_all",
+      "desc": "إعفاء كامل بموجب قانون الاستثمار رقم 3 لعام 1446هـ/2025م: جميع رسوم الحقل 47 = 0 ريال (مع بقاء الرسوم الإدارية إن وُجدت)."
     },
     {
       "code": "4000 446",
-      "name": "استهلاك محلي – بدون تخفيض اتفاقية (كامل)",
-      "exempt_all": false,
-      "force_no_els": true
+      "name": "استهلاك محلي بدون تخفيض (كامل)",
+      "en": "Home Use - No Agreement Discount",
+      "mode": "no_els",
+      "desc": "استيراد عادي بدون تخفيض ELS: يُحتسب الرسم الجمركي 04 بنسبة 100% كاملة وضريبة VAT بنسبة 5%."
+    },
+    {
+      "code": "4000 430",
+      "name": "إعفاء مدخلات صناعية / إنتاج وطني",
+      "en": "Industrial Inputs / Local Production",
+      "mode": "industrial_input",
+      "desc": "للمصانع المرخصة ومدخلات الإنتاج المحلي: رسم جمركي مخفض (0% أو 2.5%) + إعفاء ST (0%) وVAT (0%) + أرباح مخفضة PT (1%) + VF (1%) + TEF (1×)."
+    },
+    {
+      "code": "4000 401",
+      "name": "إعفاء حكومي / جهات رسمية",
+      "en": "Government / Official Exemption",
+      "mode": "govt_exempt",
+      "desc": "إعفاء للوزارات والمؤسسات الحكومية: إعفاء 04 وST وVAT وPT (= 0 ريال)، مع احتساب VF (1%) وTEF ما لم يُنص على إعفائهما بالقرار."
+    },
+    {
+      "code": "4000 410",
+      "name": "إعفاء دبلوماسي / منظمات دولية وإنسانية",
+      "en": "Diplomatic / NGO Humanitarian Exemption",
+      "mode": "exempt_all",
+      "desc": "إعفاء كامل للبعثات الدبلوماسية والمنظمات الإنسانية والطبية المعتمدة: جميع رسوم الحقل 47 = 0 ريال."
+    },
+    {
+      "code": "4000 420",
+      "name": "أمتعة شخصية ومستلزمات مسافرين معفاة",
+      "en": "Personal Effects Exemption",
+      "mode": "exempt_all",
+      "desc": "إعفاء كامل للأمتعة الشخصية والأثاث المنزلي المستعمل للعائدين ضمن الحدود القانونية = 0 ريال."
     },
     {
       "code": "4071 000",
-      "name": "إخراج من المستودع للاستهلاك المحلي",
-      "exempt_all": false,
-      "force_no_els": false
+      "name": "إخراج من مستودع جمركي للاستهلاك المحلي",
+      "en": "Release from Warehouse to Home Use",
+      "mode": "standard",
+      "desc": "تسديد قيد مستودع جمركي (7100) للإفراج للاستهلاك المحلي: تُحتسب كامل الرسوم والضرائب كالاستيراد المباشر بتاريخ الإخراج."
+    },
+    {
+      "code": "4051 000",
+      "name": "تحويل إدخال مؤقت إلى استهلاك محلي",
+      "en": "Home Use after Temporary Admission",
+      "mode": "standard",
+      "desc": "تحويل بضاعة مدخلة مؤقتاً (5100) إلى استهلاك محلي: تُستوفى كامل الرسوم والضرائب ويُحرر الضمان/الكفالة."
     },
     {
       "code": "7100 000",
-      "name": "إيداع في مستودع جمركي (معلّق للرسوم)",
-      "exempt_all": true,
-      "force_no_els": false
+      "name": "إيداع في مستودع جمركي (معلّق الرسوم)",
+      "en": "Customs Warehousing (Suspended)",
+      "mode": "suspended_guarantee",
+      "desc": "الرسوم الواجب دفعها نقداً الآن = 0 ريال، ويحتسب التطبيق قيمة الرسوم المعلّقة / الضمان الواجب تقديمه لحين الإخراج أو إعادة التصدير."
     },
     {
       "code": "5100 000",
-      "name": "إدخال مؤقت (معلّق للرسوم بضمان)",
-      "exempt_all": true,
-      "force_no_els": false
+      "name": "إدخال مؤقت بضمان بنكي أو نقدي",
+      "en": "Temporary Admission with Guarantee",
+      "mode": "suspended_guarantee",
+      "desc": "للمعدات والمعارض ومشاريع المقاولات: الدفع النهائي الآن = 0 ريال، ويُحسب مبلغ الكفالة/الأمانة المطلوبة (100% من الرسوم) ويُرد عند إعادة التصدير."
+    },
+    {
+      "code": "8000 000",
+      "name": "عبور / ترانزيت (معلّق بضمان)",
+      "en": "Customs Transit (Suspended)",
+      "mode": "transit_guarantee",
+      "desc": "بضائع عابرة للأراضي اليمنية: الدفع النقدي يقتصر على رسوم العبور/المرافقة (VF 1% أو رسوم عامة)، بينما تُحسب الكفالة المعلّقة 100% من الرسوم."
+    },
+    {
+      "code": "6121 000",
+      "name": "إعادة استيراد بعد تصدير مؤقت للإصلاح",
+      "en": "Re-import after Outward Repair",
+      "mode": "repair_value_added",
+      "desc": "تُحتسب الرسوم والضرائب على قيمة الإصلاح أو القيمة المضافة فقط (تُدخل قيمة الإصلاح في خانة القيمة CIF) وليس على كامل قيمة البضاعة الأصلية."
     },
     {
       "code": "1000 000",
-      "name": "تصدير نهائي (معفى من رسوم الاستيراد)",
-      "exempt_all": true,
-      "force_no_els": false
+      "name": "تصدير نهائي (بضاعة وطنية أو متوطنة)",
+      "en": "Permanent Export",
+      "mode": "export_zero",
+      "desc": "معفى بالكامل (0%) من رسوم الاستيراد وضرائب المبيعات والأرباح الجمركية، مع إمكانية إضافة رسوم تصدير أو فحص في الرسوم العامة."
+    },
+    {
+      "code": "2100 000",
+      "name": "تصدير مؤقت للإصلاح أو المعارض",
+      "en": "Temporary Export for Repair/Exhibition",
+      "mode": "export_zero",
+      "desc": "تصدير مؤقت بدون رسوم (0 ريال) مع توثيق البضاعة لإعادة استيرادها لاحقاً بالوضع 6121."
     },
     {
       "code": "3151 000",
       "name": "إعادة تصدير بعد إدخال مؤقت",
-      "exempt_all": true,
-      "force_no_els": false
+      "en": "Re-export after Temporary Admission",
+      "mode": "export_zero",
+      "desc": "إعادة تصدير بضاعة مدخلة بالوضع 5100 بدون رسوم (0 ريال) ويُستخدم لإبراء وإلغاء الكفالة الجمركية."
+    },
+    {
+      "code": "3171 000",
+      "name": "إعادة تصدير من مستودع جمركي",
+      "en": "Re-export from Customs Warehouse",
+      "mode": "export_zero",
+      "desc": "إعادة تصدير بضاعة مودعة بالوضع 7100 إلى خارج البلاد بدون رسوم استيراد (0 ريال)."
     }
   ],
   "agreements": [
     {
       "code": "ELS",
-      "name": "تخفيض اتفاقية ELS (خصم 50% على 04 و VAT 1%)",
+      "name": "ELS (تخفيض 50% جمرك + VAT 1%)",
       "duty_mult": 0.5,
-      "vat_mode": "els"
+      "vat_rate": 1.0,
+      "desc": "الاتفاقية/التخفيض المعمول به في بيانات صنعاء وذمار 2026: يخفض الرسم الجمركي 04 للنصف ويخفض VAT إلى 1% (و2% لمساحيق المشروبات)."
     },
     {
       "code": "NONE",
-      "name": "بدون اتفاقية (رسم 04 كامل 100% و VAT 5%)",
+      "name": "بدون اتفاقية (جمرك 100% + VAT 5%)",
       "duty_mult": 1.0,
-      "vat_mode": "full"
+      "vat_rate": 5.0,
+      "desc": "احتساب كامل الرسم الجمركي 04 بنسبة 100% وضريبة VAT بنسبة 5%."
     },
     {
-      "code": "GAFTA",
-      "name": "منطقة التجارة الحرة العربية الكبرى (إعفاء 04 = 0%)",
+      "code": "GAFTA_FULL",
+      "name": "تيسير عربية كاملة (إعفاء 04 = 0% بموافقة)",
       "duty_mult": 0.0,
-      "vat_mode": "els"
+      "vat_rate": 5.0,
+      "desc": "إعفاء الرسم الجمركي 04 بموجب شهادة منشأ عربية وموافقة سارية (تُستوفى ST 5% وVAT وPT وVF وTEF)."
+    },
+    {
+      "code": "GAFTA_50",
+      "name": "تخفيض عربي جزئي (50% جمرك + VAT 5%)",
+      "duty_mult": 0.5,
+      "vat_rate": 5.0,
+      "desc": "تخفيض 50% على الرسم الجمركي 04 مع بقاء VAT بنسبة 5%."
+    },
+    {
+      "code": "PROT_HIGH",
+      "name": "تعريفة حمائية (حماية الإنتاج المحلي 2025)",
+      "duty_mult": 1.5,
+      "vat_rate": 5.0,
+      "desc": "تطبيق رسم جمركي حمائي إضافي (1.5× الرسم الأساسي أو تعديل يدوي + ضريبة مقطوعة) وفق قرارات حماية الإنتاج المحلي بصنعاء."
     },
     {
       "code": "INV",
-      "name": "قرار استثماري / شهادة إعفاء كاملة (0%)",
+      "name": "قرار إعفاء استثماري (إعفاء كامل)",
       "duty_mult": 0.0,
-      "vat_mode": "exempt"
+      "vat_rate": 0.0,
+      "desc": "إعفاء كامل بموجب قرار الهيئة العامة للاستثمار."
     }
   ],
   "packages": [
     {
       "code": "CT",
-      "name": "كرتونة"
+      "name": "كرتون (Carton)"
     },
     {
       "code": "PA",
-      "name": "باكت / عبوة"
-    },
-    {
-      "code": "BA",
-      "name": "برميل"
-    },
-    {
-      "code": "PE",
-      "name": "بالة"
+      "name": "باكيت / عبوة (Packet)"
     },
     {
       "code": "BG",
-      "name": "كيس / شوال"
+      "name": "كيس / شوال (Bag)"
     },
     {
-      "code": "PK",
-      "name": "طرد"
+      "code": "BA",
+      "name": "برميل (Barrel)"
+    },
+    {
+      "code": "PE",
+      "name": "بالة / ربطة (Bale)"
     },
     {
       "code": "BX",
-      "name": "صندوق"
+      "name": "صندوق (Box)"
+    },
+    {
+      "code": "PL",
+      "name": "طبلية / باليت (Pallet)"
+    },
+    {
+      "code": "DR",
+      "name": "درام معدني/بلاستيك (Drum)"
+    },
+    {
+      "code": "RL",
+      "name": "لفة / رول (Roll)"
     },
     {
       "code": "UN",
-      "name": "وحدة / قطعة"
+      "name": "وحدة / قطعة (Unit)"
     }
   ],
   "units": [
     {
       "code": "KG",
-      "name": "كيلوغرام"
+      "name": "كيلوجرام (KG)"
     },
     {
-      "code": "L",
-      "name": "لتر"
+      "code": "TON",
+      "name": "طن متري (TON)"
     },
     {
       "code": "U",
-      "name": "عدد / وحدة"
+      "name": "قطعة / عدد (Unit)"
+    },
+    {
+      "code": "L",
+      "name": "لتر (Liter)"
+    },
+    {
+      "code": "M",
+      "name": "متر طولي (M)"
     },
     {
       "code": "M2",
-      "name": "متر مربع"
+      "name": "متر مربع (M2)"
     },
     {
       "code": "M3",
-      "name": "متر مكعب"
+      "name": "متر مكعب (M3)"
+    },
+    {
+      "code": "SET",
+      "name": "طقم (Set)"
     }
   ],
+  "countries": {
+    "YE": "اليمن (Yemen)",
+    "SA": "السعودية (Saudi Arabia)",
+    "AE": "الإمارات (UAE)",
+    "EG": "مصر (Egypt)",
+    "CN": "الصين (China)",
+    "TR": "تركيا (Turkey)",
+    "IN": "الهند (India)",
+    "MY": "ماليزيا (Malaysia)",
+    "ID": "إندونيسيا (Indonesia)",
+    "RU": "روسيا (Russia)",
+    "DE": "ألمانيا (Germany)",
+    "GB": "بريطانيا (UK)",
+    "US": "أمريكا (USA)",
+    "JP": "اليابان (Japan)",
+    "KR": "كوريا الجنوبية (South Korea)",
+    "IT": "إيطاليا (Italy)",
+    "FR": "فرنسا (France)",
+    "NL": "هولندا (Netherlands)",
+    "CH": "سويسرا (Switzerland)",
+    "OM": "عُمان (Oman)",
+    "JO": "الأردن (Jordan)",
+    "KW": "الكويت (Kuwait)",
+    "BH": "البحرين (Bahrain)",
+    "QA": "قطر (Qatar)",
+    "BR": "البرازيل (Brazil)",
+    "AU": "أستراليا (Australia)",
+    "TH": "تايلاند (Thailand)",
+    "VN": "فيتنام (Vietnam)",
+    "PK": "باكستان (Pakistan)",
+    "PL": "بولندا (Poland)",
+    "ES": "إسبانيا (Spain)",
+    "BE": "بلجيكا (Belgium)",
+    "AT": "النمسا (Austria)",
+    "SE": "السويد (Sweden)",
+    "TW": "تايوان (Taiwan)",
+    "UA": "أوكرانيا (Ukraine)"
+  },
   "box47_reference": [
     {
       "code": "04",
       "name": "الرسم الجمركي الأساسي",
-      "formula": "القيمة الإحصائية × نسبة البند × (50% مع ELS أو 100% بدونه)"
+      "en": "Customs Duty",
+      "formula": "القيمة الإحصائية × نسبة البند × معامل الاتفاقية (50% مع ELS، 0% للاستثماري)"
     },
     {
       "code": "ST",
-      "name": "الضريبة العامة على المبيعات",
-      "formula": "الوعاء الضريبي × 5% (الوعاء = القيمة الإحصائية × (2.139 + 1.5 × النسبة الفعلية للرسم))"
+      "name": "ضريبة المبيعات العامة",
+      "en": "General Sales Tax (Law 19/2001)",
+      "formula": "وعاء الضرائب × نسبة ST (0% للسلع الأساسية المعفاة، 5% قياسي، 90% للتبغ)"
     },
     {
       "code": "VAT",
       "name": "ضريبة القيمة المضافة الإضافية",
-      "formula": "الوعاء الضريبي × 1% مع ELS (أو 2% لمساحيق الشراب، و 5% بدون ELS)"
+      "en": "Additional VAT",
+      "formula": "وعاء الضرائب × نسبة VAT (1% مع ELS، 2% لمساحيق المشروبات، 5% بدون ELS، 0% للمعفى)"
     },
     {
       "code": "PT",
-      "name": "ضريبة الأرباح التجارية (تحت الحساب)",
-      "formula": "الوعاء الضريبي × 3%"
+      "name": "ضريبة الأرباح تحت الحساب",
+      "en": "Advance Profits Tax",
+      "formula": "وعاء الضرائب × نسبة PT (3% قياسي، 1% لمدخلات الصناعة، 0% للمعفى)"
     },
     {
       "code": "VF",
-      "name": "رسم 1% على القيمة الإحصائية",
+      "name": "رسم القيمة الجمركية",
+      "en": "Customs Value Fee",
       "formula": "القيمة الإحصائية × 1%"
     },
     {
       "code": "TEF",
       "name": "صندوق دعم المعلم والتعليم",
-      "formula": "1×VF (عام/طبي) | 2×VF (بسكويت/شوكولاتة) | 3×VF (مربى) | 4×VF (مشروبات غازية وطاقة)"
+      "en": "Teacher Education Fund",
+      "formula": "VF × المضاعف (1× عام، 2× بسكويت وشوكولاتة، 3× مربى، 4× مشروبات غازية وطاقة)"
+    },
+    {
+      "code": "EXC",
+      "name": "رسم الاستهلاك / الضرائب الخاصة",
+      "en": "Excise / Special Tax",
+      "formula": "القيمة الإحصائية × نسبة الاستهلاك (إن طُبّقت على السلع الخاصة/الكمالية)"
+    },
+    {
+      "code": "LUMP",
+      "name": "الضريبة المقطوعة (حماية الإنتاج)",
+      "en": "Lump-Sum Protective Fee",
+      "formula": "الكمية أو الوزن × مبلغ مقطوع بالريال (وفق قرار حماية الإنتاج المحلي 2025)"
+    },
+    {
+      "code": "GEN",
+      "name": "الرسوم العامة على البيان",
+      "en": "General Declaration Fees",
+      "formula": "أسيكودا/مكننة + المواصفات والمقاييس YSMO + الفحص الصحي/الزراعي + صيانة الطرق + الدمغة"
     }
   ]
 }
